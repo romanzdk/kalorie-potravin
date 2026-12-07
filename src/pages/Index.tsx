@@ -232,7 +232,7 @@ const Index = () => {
         {/* Footer */}
         <footer className="mt-4 pb-8 space-y-2 text-center text-xs text-muted-foreground">
           <p>
-            Hodnoty na 100 g jsou orientační. Data vygenerovala AI (Gemini 3, 12/2025)
+            Hodnoty na 100 g (ml) jsou orientační. Data vygenerovala AI (Gemini 3, 12/2025)
             a nebyla ověřena v oficiální databázi potravin. Nenahrazují radu lékaře ani dietologa.
           </p>
           <p>
