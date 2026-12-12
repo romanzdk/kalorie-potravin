@@ -3,7 +3,7 @@ import { foods, categories, categoryEmojis } from "@/data/foods";
 import { searchMatch } from "@/lib/search";
 import { SearchHeader } from "@/components/SearchHeader";
 import { CategorySection } from "@/components/CategorySection";
-import { Utensils, Search, Flame, Mail, Database, Heart, Star } from "lucide-react";
+import { Utensils, Search, Flame, Mail, Database, Heart, Star, Flag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -11,6 +11,18 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+
+const REPORT_MAILTO =
+  "mailto:romanzdk@gmail.com?subject=" +
+  encodeURIComponent("Kalorie potravin: chybná hodnota") +
+  "&body=" +
+  encodeURIComponent("Potravina:\nAktuální hodnota:\nNavrhovaná hodnota (a zdroj):\n");
+
+const REPORT_GITHUB =
+  "https://github.com/romanzdk/kalorie-potravin/issues/new?title=" +
+  encodeURIComponent("Chybná hodnota potraviny") +
+  "&body=" +
+  encodeURIComponent("**Potravina:** \n**Aktuální hodnota:** \n**Navrhovaná hodnota a zdroj:** \n");
 
 const Index = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -79,6 +91,10 @@ const Index = () => {
           </h1>
           <p className="text-muted-foreground text-sm">
             Zjistěte, které potraviny vás zasytí nejvíce
+          </p>
+          <p className="mt-2 inline-flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+            <Database className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>Orientační hodnoty na 100 g (ml) · ověřeno dle USDA a NutriDatabáze</span>
           </p>
         </div>
       </div>
@@ -189,6 +205,32 @@ const Index = () => {
         </div>
         </div>
 
+        {/* Report wrong value */}
+        <div className="mt-4 p-4 bg-card rounded-xl border border-border/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="flex items-start gap-2.5">
+            <Flag className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" aria-hidden="true" />
+            <div className="text-sm">
+              <p className="font-medium text-foreground">Našli jste chybnou hodnotu?</p>
+              <p className="text-muted-foreground text-xs">
+                Pošlete nám název potraviny a správný údaj, rádi jej opravíme.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <Button asChild size="sm" variant="outline" className="text-foreground">
+              <a href={REPORT_MAILTO}>
+                <Mail aria-hidden="true" />
+                Nahlásit e-mailem
+              </a>
+            </Button>
+            <Button asChild size="sm" variant="ghost" className="text-muted-foreground hover:text-foreground">
+              <a href={REPORT_GITHUB} target="_blank" rel="noopener noreferrer">
+                Nahlásit na GitHubu
+              </a>
+            </Button>
+          </div>
+        </div>
+
         {/* FAQ Footer */}
         <div className="mt-8">
           <Accordion type="single" collapsible className="w-full">
@@ -209,7 +251,17 @@ const Index = () => {
                     <Database className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
                     <div>
                       <p className="font-medium text-foreground">Zdroj dat</p>
-                      <p className="text-muted-foreground">Vygenerováno AI (Gemini 3, 12/2025), hodnoty jsou orientační</p>
+                      <p className="text-muted-foreground">
+                        Hodnoty jsou orientační. Původně připraveny pomocí AI a ověřeny proti{" "}
+                        <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                          USDA FoodData Central
+                        </a>{" "}
+                        a{" "}
+                        <a href="https://www.nutridatabaze.cz/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                          NutriDatabázi
+                        </a>
+                        .
+                      </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
@@ -233,8 +285,8 @@ const Index = () => {
         {/* Footer */}
         <footer className="mt-4 pb-8 space-y-2 text-center text-xs text-muted-foreground">
           <p>
-            Hodnoty na 100 g (ml) jsou orientační. Data vygenerovala AI (Gemini 3, 12/2025)
-            a nebyla ověřena v oficiální databázi potravin. Nenahrazují radu lékaře ani dietologa.
+            Hodnoty na 100 g (ml) jsou orientační — původně připravené pomocí AI a ověřené proti
+            USDA FoodData Central a NutriDatabázi. Nenahrazují radu lékaře ani dietologa.
           </p>
           <p>
             Web provozuje Roman Žydyk,{" "}
