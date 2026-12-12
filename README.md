@@ -13,7 +13,7 @@
 - search that ignores case and Czech diacritics (`rajce` finds *Rajče*, `kure` finds *Kuřecí*)
 - static site: no account, no backend, no cookies; visits are counted with cookieless [GoatCounter](https://www.goatcounter.com/) (remove the script in `index.html` if you fork it)
 
-> Values are indicative and were generated with AI (Gemini 3, 12/2025). They have not been checked against an official food database.
+> Values are indicative. They were originally drafted with AI and checked against [USDA FoodData Central](https://fdc.nal.usda.gov/) and [NutriDatabáze](https://www.nutridatabaze.cz/) (12/2026).
 
 ## Development
 

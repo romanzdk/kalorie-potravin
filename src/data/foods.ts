@@ -1,3 +1,7 @@
+// Orientační hodnoty na 100 g (ml), původně připravené pomocí AI a ověřené
+// proti USDA FoodData Central a NutriDatabaze.cz (12/2026).
+// Sytost vychází ze složení (bílkoviny, vláknina, objem/voda) a indexu sytosti.
+
 export interface Food {
   kategorie: string;
   potravina: string;
@@ -44,8 +48,8 @@ export const foods: Food[] = [
   { kategorie: "Pečivo", potravina: "Chléb (Šumava)", kcal: 240, sytost: "Střední", typSytosti: "Sacharidy", poznamka: "" },
   { kategorie: "Pečivo", potravina: "Rohlík (bílý)", kcal: 290, sytost: "Nízká", typSytosti: "Rychlé sacharidy", poznamka: "Hlad se vrátí velmi brzy" },
   { kategorie: "Pečivo", potravina: "Knäckebrot", kcal: 340, sytost: "Střední", typSytosti: "Vláknina", poznamka: "Je lehký - musíte sníst hodně kusů" },
+  { kategorie: "Pečivo", potravina: "Loupák", kcal: 340, sytost: "Nízká", typSytosti: "Tuk + Cukr", poznamka: "" },
   { kategorie: "Pečivo", potravina: "Croissant", kcal: 410, sytost: "Nízká", typSytosti: "Tuk + Cukr", poznamka: "Kalorická bomba s nulovou sytostí" },
-  { kategorie: "Pečivo", potravina: "Loupák", kcal: 420, sytost: "Nízká", typSytosti: "Tuk + Cukr", poznamka: "" },
   { kategorie: "Mléčné výrobky", potravina: "Mléko (polotučné)", kcal: 47, sytost: "Nízká", typSytosti: "Tekutina", poznamka: "Tekuté kalorie sytí nejméně" },
   { kategorie: "Mléčné výrobky", potravina: "Jogurt bílý", kcal: 65, sytost: "Střední", typSytosti: "Bílkoviny", poznamka: "" },
   { kategorie: "Mléčné výrobky", potravina: "Tvaroh (nízkotučný)", kcal: 72, sytost: "Velmi vysoká", typSytosti: "Bílkoviny (Kasein)", poznamka: "Tráví se pomalu (ideální na noc)" },
@@ -54,6 +58,7 @@ export const foods: Food[] = [
   { kategorie: "Mléčné výrobky", potravina: "Vejce (2ks)", kcal: 145, sytost: "Velmi vysoká", typSytosti: "Bílkoviny + Tuk", poznamka: "Jedna z nejsytějších potravin" },
   { kategorie: "Mléčné výrobky", potravina: "Eidam 30%", kcal: 250, sytost: "Vysoká", typSytosti: "Bílkoviny + Tuk", poznamka: "" },
   { kategorie: "Mléčné výrobky", potravina: "Eidam 45%", kcal: 350, sytost: "Vysoká", typSytosti: "Tuk + Bílkoviny", poznamka: "Malý objem" },
+  { kategorie: "Mléčné výrobky", potravina: "Parmezán (tvrdý sýr)", kcal: 400, sytost: "Střední", typSytosti: "Bílkoviny + Tuk", poznamka: "Stačí trocha na chuť" },
   { kategorie: "Mléčné výrobky", potravina: "Máslo", kcal: 740, sytost: "Nízká", typSytosti: "Tuk", poznamka: "Nezasytí samo o sobě" },
   { kategorie: "Ořechy", potravina: "Lněné semínko", kcal: 534, sytost: "Vysoká", typSytosti: "Vláknina + Tuk", poznamka: "Jen jako doplněk" },
   { kategorie: "Ořechy", potravina: "Mandle", kcal: 579, sytost: "Střední", typSytosti: "Tuk + Vláknina", poznamka: "Snadno se přejíte (vysoká denzita)" },
@@ -63,7 +68,7 @@ export const foods: Food[] = [
   { kategorie: "Luštěniny", potravina: "Hrášek", kcal: 81, sytost: "Vysoká", typSytosti: "Vláknina + Bílkoviny", poznamka: "" },
   { kategorie: "Luštěniny", potravina: "Čočka", kcal: 116, sytost: "Velmi vysoká", typSytosti: "Vláknina + Bílkoviny", poznamka: "Dlouhodobý pocit sytosti" },
   { kategorie: "Luštěniny", potravina: "Fazole", kcal: 127, sytost: "Velmi vysoká", typSytosti: "Vláknina + Bílkoviny", poznamka: "" },
-  { kategorie: "Luštěniny", potravina: "Cizrna", kcal: 139, sytost: "Velmi vysoká", typSytosti: "Vláknina + Bílkoviny", poznamka: "" },
+  { kategorie: "Luštěniny", potravina: "Cizrna", kcal: 164, sytost: "Velmi vysoká", typSytosti: "Vláknina + Bílkoviny", poznamka: "" },
   { kategorie: "Přílohy", potravina: "Brambory vařené", kcal: 87, sytost: "Velmi vysoká", typSytosti: "Objem + Škrob", poznamka: "Nejvyšší index sytosti vůbec" },
   { kategorie: "Přílohy", potravina: "Batáty", kcal: 90, sytost: "Vysoká", typSytosti: "Vláknina", poznamka: "" },
   { kategorie: "Přílohy", potravina: "Bramborová kaše", kcal: 95, sytost: "Střední", typSytosti: "Rychlejší trávení", poznamka: "Rozmixováním se snižuje sytost" },
@@ -72,17 +77,16 @@ export const foods: Food[] = [
   { kategorie: "Přílohy", potravina: "Rýže (bílá)", kcal: 130, sytost: "Střední", typSytosti: "Sacharidy", poznamka: "Hlad přichází dříve než u brambor" },
   { kategorie: "Přílohy", potravina: "Těstoviny", kcal: 135, sytost: "Střední", typSytosti: "Sacharidy", poznamka: "" },
   { kategorie: "Přílohy", potravina: "Knedlík bramborový", kcal: 145, sytost: "Střední", typSytosti: "Sacharidy", poznamka: "Sytější než houskový" },
-  { kategorie: "Přílohy", potravina: "Knedlík houskový", kcal: 160, sytost: "Nízká", typSytosti: "Rychlé sacharidy", poznamka: "" },
+  { kategorie: "Přílohy", potravina: "Knedlík houskový", kcal: 200, sytost: "Nízká", typSytosti: "Rychlé sacharidy", poznamka: "" },
   { kategorie: "Přílohy", potravina: "Krokety (smažené)", kcal: 240, sytost: "Nízká", typSytosti: "Tuk + Sacharidy", poznamka: "Smažením ztrácí brambory výhodu sytosti" },
   { kategorie: "Přílohy", potravina: "Hranolky", kcal: 280, sytost: "Nízká", typSytosti: "Tuk + Sůl", poznamka: "Chuť k jídlu naopak zvyšují (hedonické jezení)" },
   { kategorie: "Přílohy", potravina: "Ovesné vločky (suchý stav)", kcal: 370, sytost: "Vysoká", typSytosti: "Vláknina (Beta-glukany)", poznamka: "Po uvaření objem 3x naroste (super syté)" },
   { kategorie: "Maso a uzeniny", potravina: "Šunka kuřecí/krůtí (90%+ masa)", kcal: 95, sytost: "Vysoká", typSytosti: "Bílkoviny", poznamka: "Výborná volba do diety" },
   { kategorie: "Maso a uzeniny", potravina: "Šunka vepřová (výběrová)", kcal: 105, sytost: "Vysoká", typSytosti: "Bílkoviny", poznamka: "Hlídat podíl masa" },
   { kategorie: "Maso a uzeniny", potravina: "Klobása (průměr)", kcal: 350, sytost: "Nízká", typSytosti: "Tuk + Bílkoviny", poznamka: "Hodně tuku a soli" },
-  { kategorie: "Maso a uzeniny", potravina: "Parmezán (tvrdý sýr)", kcal: 400, sytost: "Střední", typSytosti: "Bílkoviny + Tuk", poznamka: "Stačí trocha na chuť" },
   { kategorie: "Maso a uzeniny", potravina: "Trvanlivý salám", kcal: 480, sytost: "Nízká", typSytosti: "Tuk", poznamka: "Extrémní kalorie (čistý tuk)" },
   { kategorie: "Ochucovadla", potravina: "Kečup", kcal: 100, sytost: "Nízká", typSytosti: "Cukr", poznamka: "V podstatě jen ochucený cukr" },
-  { kategorie: "Ochucovadla", potravina: "Hummus", kcal: 280, sytost: "Střední", typSytosti: "Tuk + Vláknina", poznamka: "Zdravé tuky, ale pozor na množství" },
+  { kategorie: "Ochucovadla", potravina: "Hummus", kcal: 235, sytost: "Střední", typSytosti: "Tuk + Vláknina", poznamka: "Zdravé tuky, ale pozor na množství" },
   { kategorie: "Ochucovadla", potravina: "Tatarská omáčka", kcal: 450, sytost: "Velmi nízká", typSytosti: "Tuk", poznamka: "Kalorická bomba" },
   { kategorie: "Ochucovadla", potravina: "Majonéza", kcal: 680, sytost: "Velmi nízká", typSytosti: "Tuk", poznamka: "Téměř čistý tuk" },
   { kategorie: "Sladkosti", potravina: "Zmrzlina", kcal: 205, sytost: "Nízká", typSytosti: "Cukr + Tuk", poznamka: "" },
