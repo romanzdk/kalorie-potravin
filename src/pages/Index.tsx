@@ -3,7 +3,8 @@ import { foods, categories, categoryEmojis } from "@/data/foods";
 import { searchMatch } from "@/lib/search";
 import { SearchHeader } from "@/components/SearchHeader";
 import { CategorySection } from "@/components/CategorySection";
-import { Utensils, Search, Flame, Mail, Database, Heart } from "lucide-react";
+import { Utensils, Search, Flame, Mail, Database, Heart, Star } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   Accordion,
   AccordionContent,
@@ -242,6 +243,12 @@ const Index = () => {
             <a href="https://www.goatcounter.com/help/privacy" className="text-primary underline">GoatCounter</a>
             {" "}jako zpracovatele, bez cookies.
           </p>
+          <Button asChild size="sm" variant="outline" className="text-foreground">
+            <a href="https://github.com/romanzdk/kalorie-potravin" target="_blank" rel="noopener">
+              <Star aria-hidden="true" />
+              Dát hvězdičku na GitHubu
+            </a>
+          </Button>
         </footer>
       </main>
     </div>
